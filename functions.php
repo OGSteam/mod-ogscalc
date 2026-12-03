@@ -20,11 +20,11 @@ function ogscalc_find_nb_planete_user_real($id)
     global $db, $user_data;
 
 
-    $request = "SELECT planet_id ";
+    $request = "SELECT `id` ";
     $request .= " FROM " . TABLE_USER_BUILDING;
-    $request .= " WHERE user_id = " . $user_data["user_id"];
-    $request .= " AND planet_id < 199 ";
-    $request .= " ORDER BY planet_id";
+    $request .= " WHERE `player_id` = " . (int)$user_data["player_id"];
+    $request .= " AND `type` = 'planet' ";
+    $request .= " ORDER BY `id`";
 
     $result = $db->sql_query($request);
 
@@ -48,11 +48,11 @@ function ogscalc_find_nb_moon_user($id)
     global $db, $user_data;
 
 
-    $request = "select planet_id ";
+    $request = "select `id` ";
     $request .= " from " . TABLE_USER_BUILDING;
-    $request .= " where user_id = " . $user_data["user_id"];
-    $request .= " and planet_id > 199 ";
-    $request .= " order by planet_id";
+    $request .= " where `player_id` = " . (int)$user_data["player_id"];
+    $request .= " and `type` = 'moon' ";
+    $request .= " order by `id`";
 
     $result = $db->sql_query($request);
 
