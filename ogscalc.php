@@ -33,7 +33,7 @@
 	require_once( "mod/".$mod_root."/functions.php" );
 
 	/*INIT VALUES*/
-	$user_empire = user_get_empire($user_data['user_id']);
+	$user_empire = player_get_empire($user_data['player_id']);
 	$user_building = $user_empire["building"];
 	$user_defence = $user_empire["defence"];
 	$user_technology = $user_empire["technology"];
@@ -44,8 +44,8 @@
 	else $view = "planets";
 	$start = $view == "planets" ? 101 : 201;
 
-	$nb_planete = ogscalc_find_nb_planete_user_real($user_data['user_id']);
-	$nb_moon = ogscalc_find_nb_moon_user($user_data['user_id']);
+	$nb_planete = ogscalc_find_nb_planete_user_real($user_data['player_id']);
+	$nb_moon = ogscalc_find_nb_moon_user($user_data['player_id']);
 	$name = $coordinates = $fields = $temperature_min = $temperature_max = $satellite = "";
     
     $prodMetal = 0;
